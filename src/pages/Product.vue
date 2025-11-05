@@ -40,7 +40,6 @@ const products = ref<any[]>([])
 const loading = ref(true)
 const error = ref('')
 const dialogOpen = ref(false)
-const categories = ref<any[]>([])
 
 // form setup
 const form = useForm({
@@ -65,16 +64,6 @@ try {
 }
 }
 
-// fetch categories on mount
-async function fetchCategories() {
-try {
-    const { data } = await api.get('/category')
-    categories.value = data.categoryList
-} catch (err: any) {
-    error.value = err.response?.data?.error || 'Error fetching categories'
-}
-}
-
 // handle add
 async function onSubmit(values: any) {
 try {
@@ -86,11 +75,8 @@ try {
     console.error(err)
 }
 }
-onMounted(() => {
-    fetchProducts()
-    fetchCategories()
-})
-</script>
+
+onMounted(fetchProducts)
 </script>
 
 <template>
@@ -101,7 +87,6 @@ onMounted(() => {
     <!-- Add Product Dialog -->
     <Dialog v-model:open="dialogOpen">
         <DialogTrigger as-child>
-
         <Button onclick="">Add Product</Button>
         </DialogTrigger>
 
